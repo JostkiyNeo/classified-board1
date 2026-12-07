@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Створити оголошення · Дошка оголошень</title>
+  <meta name="description" content="Створіть оголошення з фото та описом. Стандартне розміщення безкоштовне на 30 днів.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Створити оголошення · Дошка оголошень">
+  <meta property="og:description" content="Створіть оголошення з фото та описом. Стандартне розміщення безкоштовне на 30 днів.">
+  <meta name="theme-color" content="#18392e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='8' y='8' width='40' height='40' rx='6' fill='%2318392e'/%3E%3Crect x='52' y='8' width='40' height='40' rx='6' fill='%23246b4d'/%3E%3Crect x='8' y='52' width='40' height='40' rx='6' fill='%23246b4d'/%3E%3Crect x='52' y='52' width='40' height='40' rx='6' fill='%2318392e'/%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER (фіксований) -->
+  <header class="site-header fixed-top">
+    <nav class="navbar navbar-expand-lg h-100" id="mainNav">
+      <div class="container">
+        <a class="navbar-brand logo" href="index.html#home">
+          <span class="board-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          Дошка оголошень
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Меню">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html#home">Головна</a></li>
+            <li class="nav-item"><a class="nav-link" href="catalog.html">Оголошення</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#how">Як це працює</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#faq">Питання</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#subscribe">Підписка</a></li>
+          </ul>
+          <a href="register.html" class="nav-reg me-lg-3">Реєстрація</a>
+          <a href="post.html" class="btn btn-board btn-current">Викласти оголошення <i class="bi bi-arrow-up-right"></i></a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section section-cream">
+      <div class="container">
+        <h1 class="display-title mb-3">Створити оголошення</h1>
+        <p class="muted">Розкажіть усім довкола, що ви маєте, чим займаєтеся або кого шукаєте.</p>
+
+        <ol class="form-progress">
+          <li><a href="#step1">01 Деталі оголошення</a></li>
+          <li><a href="#step2">02 Контакти та розміщення</a></li>
+          <li><a href="#step3">03 Підписка</a></li>
+        </ol>
+
+        <form id="postForm" novalidate>
+          <div class="row g-4">
+            <div class="col-lg-8">
+
+              <!-- 01 -->
+              <section class="form-card" id="step1">
+                <div class="step-head">
+                  <span class="step-badge">01</span>
+                  <div><h2>Що буде в оголошенні?</h2><p>Чіткі деталі допоможуть знайти потрібного покупця</p></div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="title" class="form-label">Назва оголошення</label>
+                  <input type="text" class="form-control" id="title" maxlength="80" placeholder="Наприклад: Обідній стіл із масиву дуба" required>
+                  <div class="form-text">Будьте конкретні. Максимум 80 символів</div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <label for="category" class="form-label">Категорія</label>
+                    <select id="category" class="form-select">
+                      <option>Товари на продаж → Меблі та дім</option>
+                      <option>Місцеві послуги</option>
+                      <option>Пошук роботи</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="price" class="form-label">Ціна</label>
+                    <input type="text" class="form-control" id="price" placeholder="Наприклад: 1300 або Безкоштовно" required>
+                    <div class="form-text">Укажіть "Безкоштовно" для подарунків.</div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="desc" class="form-label">Опис</label>
+                  <textarea id="desc" class="form-control" rows="5" placeholder="Вкажіть стан, розміри, деталі самовивозу або послуги"></textarea>
+                  <div class="form-text">Вкажіть стан, розміри та деталі самовивозу чи послуги.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="place" class="form-label">Локація</label>
+                  <input type="text" class="form-control" id="place" placeholder="Місто, район">
+                </div>
+
+                <div>
+                  <label class="form-label">Фото</label>
+                  <div class="row g-3 align-items-stretch">
+                    <div class="col-sm-4">
+                      <small class="text-green d-block mb-1">Головне фото</small>
+                      <img src="img/palermo-thumb-1.jpg" id="uploadedThumb" class="img-fluid upload-thumb" alt="Головне фото">
+                    </div>
+                    <div class="col-sm-8">
+                      <label for="photoInput" class="add-photo">
+                        <i class="bi bi-image"></i>
+                        <span>Додати фото</span>
+                      </label>
+                      <input type="file" id="photoInput" accept="image/png,image/jpeg" hidden>
+                    </div>
+                  </div>
+                  <div class="form-text">До 6 фотографій. Формати JPG або PNG, до 10 МБ кожна. Використовуйте власні зображення.</div>
+                </div>
+              </section>
+
+              <!-- 02 -->
+              <section class="form-card" id="step2">
+                <div class="step-head">
+                  <span class="step-badge">02</span>
+                  <div><h2>Як до вас можуть звертатись?</h2><p>Відповіді надходитимуть на ваш email. Він не відображатиметься на дошці.</p></div>
+                </div>
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <label for="uname" class="form-label">Ім’я для відображення</label>
+                    <input type="text" class="form-control" id="uname" placeholder="Ваше ім’я" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="uemail" class="form-label">Email адреса</label>
+                    <input type="email" class="form-control" id="uemail" placeholder="you@example.com" required>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label for="uphone" class="form-label">Номер телефону (необов'язково)</label>
+                  <input type="tel" class="form-control" id="uphone" placeholder="Додати номер телефону">
+                </div>
+                <div class="privacy-note"><i class="bi bi-lock"></i><span>Ваша електронна адреса та номер телефону залишаються конфіденційними. Ваше відображуване ім’я та район — публічні.</span></div>
+              </section>
+
+              <!-- 03 -->
+              <section class="form-card" id="step3">
+                <div class="step-head">
+                  <span class="step-badge">03</span>
+                  <div><h2>Виберіть місце розміщення.</h2><p>Безкоштовний варіант доступний завжди. Чи робити «буст» — вирішувати тільки вам.</p></div>
+                </div>
+
+                <label class="placement" for="planFree">
+                  <input type="radio" class="form-check-input" name="plan" id="planFree" value="0">
+                  <span class="placement-text">
+                    <span class="d-flex justify-content-between gap-3"><strong>Стандартне розміщення</strong><span class="price-green">Безкоштовно</span></span>
+                    <span class="muted">На дошці протягом 30 днів. Прямі відповіді від покупців.</span>
+                  </span>
+                </label>
+                <label class="placement" for="planTop">
+                  <input type="radio" class="form-check-input" name="plan" id="planTop" value="300" checked>
+                  <span class="placement-text">
+                    <span class="d-flex justify-content-between gap-3"><strong>Додати ТОП-розміщення</strong><span class="price-green">300 UAH</span></span>
+                    <span class="muted">Закріплення на 7 днів. Ваше оголошення залишається активним 30 днів.</span>
+                  </span>
+                </label>
+                <p class="muted small mb-0">Одноразова оплата. Без підписки та автоматичного продовження. ТОП-розміщення не гарантує відгуків або продажу.</p>
+              </section>
+
+              <div class="d-flex flex-wrap gap-3 align-items-center">
+                <button type="submit" class="btn btn-board btn-lg">Опублікувати оголошення <i class="bi bi-arrow-up-right"></i></button>
+                <button type="button" class="btn btn-outline-board btn-lg" id="draftBtn">Зберегти чернетку <i class="bi bi-file-earmark-text"></i></button>
+              </div>
+              <div id="postMsg" class="form-msg mt-3" role="status"></div>
+            </div>
+
+            <!-- Попередній перегляд -->
+            <div class="col-lg-4">
+              <aside class="order-summary">
+                <h2>Попередній перегляд</h2>
+                <img src="img/palermo-main.jpg" id="previewPhoto" class="img-fluid notice-photo" alt="Попередній перегляд фото">
+                <h3 id="prevTitle">Назва оголошення</h3>
+                <p class="muted mb-3" id="prevPlan">Обрано ТОП-розміщення</p>
+                <div class="cost-lines">
+                  <div><span>Стандартне розміщення · 30 днів</span><strong>0 UAH</strong></div>
+                  <div id="topLine"><span>ТОП-розміщення · 7 днів</span><strong>300 UAH</strong></div>
+                </div>
+                <div class="total"><span>Разом до сплати</span><strong id="totalSum">300 UAH</strong></div>
+              </aside>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-6">
+          <a class="logo logo-light" href="index.html#home">
+            <span class="board-mark light" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            Дошка оголошень
+          </a>
+          <p class="footer-text mt-3">Хороші речі відбуваються поруч. Дошка оголошень для людей, місць та можливостей навколо вас.</p>
+          <div class="socials">
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h4>Меню</h4>
+          <ul class="footer-list">
+            <li><a href="index.html#home">Головна</a></li>
+            <li><a href="catalog.html">Оголошення</a></li>
+            <li><a href="post.html">Подати оголошення</a></li>
+            <li><a href="index.html#faq">Питання</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h4>Категорії</h4>
+          <ul class="footer-list">
+            <li><a href="catalog.html">Товари на продаж</a></li>
+            <li><a href="catalog.html">Місцеві послуги</a></li>
+            <li><a href="catalog.html">Пошук роботи</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Дошка оголошень. Автор: Владислав Крупенко</span>
+        <span class="footer-legal"><a href="#">Конфіденційність</a><a href="#">Умови використання</a><a href="#">Файли cookie</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script src="post.js"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оголошення · Дошка оголошень</title>
+  <meta name="description" content="Каталог оголошень: меблі, послуги майстрів і вакансії від місцевих команд. Шукайте, фільтруйте та зв’язуйтеся напряму.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Оголошення · Дошка оголошень">
+  <meta property="og:description" content="Каталог оголошень: меблі, послуги майстрів і вакансії від місцевих команд. Шукайте, фільтруйте та зв’язуйтеся напряму.">
+  <meta name="theme-color" content="#18392e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='8' y='8' width='40' height='40' rx='6' fill='%2318392e'/%3E%3Crect x='52' y='8' width='40' height='40' rx='6' fill='%23246b4d'/%3E%3Crect x='8' y='52' width='40' height='40' rx='6' fill='%23246b4d'/%3E%3Crect x='52' y='52' width='40' height='40' rx='6' fill='%2318392e'/%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER (фіксований) -->
+  <header class="site-header fixed-top">
+    <nav class="navbar navbar-expand-lg h-100" id="mainNav">
+      <div class="container">
+        <a class="navbar-brand logo" href="index.html#home">
+          <span class="board-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          Дошка оголошень
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Меню">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html#home">Головна</a></li>
+            <li class="nav-item"><a class="nav-link active" href="catalog.html">Оголошення</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#how">Як це працює</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#faq">Питання</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#subscribe">Підписка</a></li>
+          </ul>
+          <a href="register.html" class="nav-reg me-lg-3">Реєстрація</a>
+          <a href="post.html" class="btn btn-board">Викласти оголошення <i class="bi bi-arrow-up-right"></i></a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section section-cream pb-0">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+          <div>
+            <h1 class="display-title mb-3">Оголошення</h1>
+            <p class="muted mb-0">Знайдіть щось корисне. Зв'язуйтеся з продавцями поруч. Відкрийте нові можливості.</p>
+          </div>
+          <a href="post.html" class="btn btn-board btn-lg">Викласти оголошення <i class="bi bi-arrow-up-right"></i></a>
+        </div>
+
+        <form class="search-bar mt-4" id="searchForm" role="search">
+          <div class="search-input">
+            <i class="bi bi-search"></i>
+            <input type="search" id="searchInput" placeholder="Що ви шукаєте?" aria-label="Пошук оголошень">
+          </div>
+          <button type="submit" class="btn btn-board btn-lg">Пошук <i class="bi bi-arrow-right"></i></button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section-cream">
+      <div class="container">
+        <div class="row g-4">
+          <!-- Фільтри -->
+          <aside class="col-lg-3">
+            <div class="filter-box">
+              <div class="d-flex justify-content-between align-items-start">
+                <h2 class="h5 fw-semibold mb-0">Оголошення на дошці</h2>
+                <i class="bi bi-sliders"></i>
+              </div>
+
+              <p class="filter-label">Категорії</p>
+              <ul class="filter-cats" id="catFilters">
+                <li><button type="button" class="cat-btn active" data-cat="all">Усі <span class="count" data-count="all">6</span></button></li>
+                <li><button type="button" class="cat-btn" data-cat="goods">Товари на продаж <span class="count" data-count="goods">3</span></button></li>
+                <li><button type="button" class="cat-btn" data-cat="services">Місцеві послуги <span class="count" data-count="services">1</span></button></li>
+                <li><button type="button" class="cat-btn" data-cat="jobs">Пошук роботи <span class="count" data-count="jobs">2</span></button></li>
+              </ul>
+
+              <p class="filter-label">Оголошення</p>
+              <div class="form-check"><input class="form-check-input" type="radio" name="kind" id="kindAll" value="all" checked><label class="form-check-label" for="kindAll">Усі оголошення</label></div>
+              <div class="form-check"><input class="form-check-input" type="radio" name="kind" id="kindFree" value="free"><label class="form-check-label" for="kindFree">Безкоштовні</label></div>
+              <div class="form-check"><input class="form-check-input" type="radio" name="kind" id="kindTop" value="top"><label class="form-check-label" for="kindTop">ТОП-оголошення</label></div>
+
+              <div class="form-check mt-3"><input class="form-check-input" type="checkbox" id="onlyFav"><label class="form-check-label" for="onlyFav"><i class="bi bi-heart-fill text-green me-1"></i>Лише обрані</label></div>
+              <button type="button" class="reset-link" id="resetFilters">Скинути фільтри</button>
+            </div>
+          </aside>
+
+          <!-- Результати -->
+          <div class="col-lg-9">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+              <h2 class="h4 fw-semibold mb-0" id="resultCount">Знайдено 6 оголошень</h2>
+              <div class="sort-wrap">
+                <label for="sortSelect" class="visually-hidden">Сортування</label>
+                <select id="sortSelect" class="form-select form-select-sm">
+                  <option value="new">Сортування: Спочатку новіші</option>
+                  <option value="old">Сортування: Спочатку старіші</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row g-4" id="noticeList">
+              <div class="col-12 col-md-6 col-xl-4" data-cat="goods" data-day="5" data-top="0">
+                <article class="notice-card h-100">
+                  <img src="img/golf-mk1.jpg" class="img-fluid notice-photo" alt="WF Golf MK1">
+                  <div class="notice-body">
+                    <div class="d-flex justify-content-between align-items-center"><span class="tag">Товари на продаж</span><small class="muted">5 жов</small></div>
+                    <h3><a href="notice.html" class="stretched-link card-link">Продам WF Golf MK1</a></h3>
+                    <p>Продам автомобіль у відмінному стані 1979 року з мотором 1,6 GTI</p>
+                    <strong class="price">Вартість 1000 USD</strong>
+                  </div>
+                </article>
+              </div>
+              <div class="col-12 col-md-6 col-xl-4" data-cat="services" data-day="5" data-top="1">
+                <article class="notice-card h-100">
+                  <img src="img/electrician.jpg" class="img-fluid notice-photo" alt="Електрик">
+                  <div class="notice-body">
+                    <div class="d-flex justify-content-between align-items-center"><span class="tag">Місцеві послуги</span><small class="muted">5 жов</small></div>
+                    <h3><a href="notice.html" class="stretched-link card-link">Послуги електрика</a></h3>
+                    <p>Потрібен електрик? Виконую монтаж проводки, заміну розеток та усунення несправностей.</p>
+                    <strong class="price">500 UAH/година</strong>
+                  </div>
+                </article>
+              </div>
+              <div class="col-12 col-md-6 col-xl-4" data-cat="jobs" data-day="17" data-top="0">
+                <article class="notice-card h-100">
+                  <img src="img/barista-coffee.jpg" class="img-fluid notice-photo" alt="Бариста">
+                  <div class="notice-body">
+                    <div class="d-flex justify-content-between align-items-center"><span class="tag">Пошук роботи</span><small class="muted">17 жов</small></div>
+                    <h3><a href="notice.html" class="stretched-link card-link">В пошуках баристи</a></h3>
+                    <p>Любиш готувати якісну каву? Приєднуйся до нашої команди! Гнучкий графік та чудова атмосфера.</p>
+                    <strong class="price">750 UAH / година</strong>
+                  </div>
+                </article>
+              </div>
+              <div class="col-12 col-md-6 col-xl-4" data-cat="goods" data-day="4" data-top="1">
+                <article class="notice-card h-100">
+                  <img src="img/bicycle.jpg" class="img-fluid notice-photo" alt="Велосипед">
+                  <div class="notice-body">
+                    <div class="d-flex justify-content-between align-items-center"><span class="tag">Товари на продаж</span><small class="muted">4 жов</small></div>
+                    <h3><a href="notice.html" class="stretched-link card-link">Продам велосипед UP</a></h3>
+                    <p>Велосипед у відмінному технічному стані, повністю налаштований та готовий до сезону.</p>
+                    <strong class="price">Вартість 1200 UAH</strong>
+                  </div>
+                </article>
+              </div>
+              <div class="col-12 col-md-6 col-xl-4" data-cat="goods" data-day="3" data-top="0">
+                <article class="notice-card h-100">
+                  <img src="img/bookshelf.jpg" class="img-fluid notice-photo" alt="Книжкова полиця">
+                  <div class="notice-body">
+                    <div class="d-flex justify-content-between align-items-center"><span class="tag">Товари на продаж</span><small class="muted">3 жов</small></div>
+                    <h3><a href="notice.html" class="stretched-link card-link">Книжкова полиця із ДСП ПК-32</a></h3>
+                    <p>Книжкова полиця – сучасний господарський елемент у будь-якому будинку, який підійде і у вітальню, і у ванну кімнату.</p>
+                    <strong class="price">100 UAH</strong>
+                  </div>
+                </article>
+              </div>
+              <div class="col-12 col-md-6 col-xl-4" data-cat="jobs" data-day="24" data-top="0">
+                <article class="notice-card h-100">
+                  <img src="img/copywriter.jpg" class="img-fluid notice-photo" alt="Копірайтер">
+                  <div class="notice-body">
+                    <div class="d-flex justify-content-between align-items-center"><span class="tag">Пошук роботи</span><small class="muted">24 жов</small></div>
+                    <h3><a href="notice.html" class="stretched-link card-link">Послуги копирайтера та контент-мейкера</a></h3>
+                    <p>Написання текстів для сайтів, соцмереж, статей та рекламних постів.</p>
+                    <strong class="price">Від 300 UAH</strong>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <p class="empty-msg" id="emptyMsg" hidden>За цими фільтрами нічого не знайдено. Спробуйте скинути фільтри.</p>
+
+            <div class="d-flex justify-content-between align-items-center mt-4">
+              <small class="muted" id="shownText">Показано 1–6 із 6 оголошень</small>
+              <span class="page-current">1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cream pt-0">
+      <div class="container">
+        <div class="invite-box">
+          <div>
+            <h2 class="h4 fw-semibold">Додайте оголошення безкоштовно. Ваші майбутні покупці чи знайомі зовсім поруч.</h2>
+            <p class="muted mb-0">Опублікуйте стандартне оголошення безкоштовно. Ваше наступне знайомство чи зв'язок може бути зовсім поруч.</p>
+          </div>
+          <a href="post.html" class="btn btn-board btn-lg">Викласти оголошення <i class="bi bi-arrow-up-right"></i></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-6">
+          <a class="logo logo-light" href="index.html#home">
+            <span class="board-mark light" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            Дошка оголошень
+          </a>
+          <p class="footer-text mt-3">Хороші речі відбуваються поруч. Дошка оголошень для людей, місць та можливостей навколо вас.</p>
+          <div class="socials">
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h4>Меню</h4>
+          <ul class="footer-list">
+            <li><a href="index.html#home">Головна</a></li>
+            <li><a href="catalog.html">Оголошення</a></li>
+            <li><a href="post.html">Подати оголошення</a></li>
+            <li><a href="index.html#faq">Питання</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h4>Категорії</h4>
+          <ul class="footer-list">
+            <li><a href="catalog.html">Товари на продаж</a></li>
+            <li><a href="catalog.html">Місцеві послуги</a></li>
+            <li><a href="catalog.html">Пошук роботи</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Дошка оголошень. Автор: Владислав Крупенко</span>
+        <span class="footer-legal"><a href="#">Конфіденційність</a><a href="#">Умови використання</a><a href="#">Файли cookie</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script src="catalog.js"></script>
+</body>
+</html>

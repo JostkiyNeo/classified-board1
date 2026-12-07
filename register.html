@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Реєстрація · Дошка оголошень</title>
+  <meta name="description" content="Зареєструйтеся на дошці оголошень, щоб публікувати оголошення та спілкуватися з покупцями.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Реєстрація · Дошка оголошень">
+  <meta property="og:description" content="Зареєструйтеся на дошці оголошень, щоб публікувати оголошення та спілкуватися з покупцями.">
+  <meta name="theme-color" content="#18392e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='8' y='8' width='40' height='40' rx='6' fill='%2318392e'/%3E%3Crect x='52' y='8' width='40' height='40' rx='6' fill='%23246b4d'/%3E%3Crect x='8' y='52' width='40' height='40' rx='6' fill='%23246b4d'/%3E%3Crect x='52' y='52' width='40' height='40' rx='6' fill='%2318392e'/%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER (фіксований) -->
+  <header class="site-header fixed-top">
+    <nav class="navbar navbar-expand-lg h-100" id="mainNav">
+      <div class="container">
+        <a class="navbar-brand logo" href="index.html#home">
+          <span class="board-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          Дошка оголошень
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Меню">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html#home">Головна</a></li>
+            <li class="nav-item"><a class="nav-link" href="catalog.html">Оголошення</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#how">Як це працює</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#faq">Питання</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#subscribe">Підписка</a></li>
+          </ul>
+          <a href="register.html" class="nav-reg me-lg-3 fw-bold">Реєстрація</a>
+          <a href="post.html" class="btn btn-board">Викласти оголошення <i class="bi bi-arrow-up-right"></i></a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section section-cream">
+      <div class="container">
+        <div class="row g-4 g-lg-5 align-items-start">
+
+          <!-- Ліва панель -->
+          <aside class="col-lg-5">
+            <div class="reg-promo">
+              <span class="eyebrow">Створіть акаунт</span>
+              <h1 class="reg-title">Ваш наступний зв’язок починається з повідомлення.</h1>
+              <p class="muted mb-4">Купуйте, продавайте та знаходьте послуги у своєму місті. Реєстрація безкоштовна і займає хвилину.</p>
+
+              <ol class="reg-steps">
+                <li><span class="num">01</span><div>Публікуйте оголошення з фото за кілька кроків<small>Безкоштовно на 30 днів</small></div></li>
+                <li><span class="num">02</span><div>Спілкуйтеся напряму з покупцями та продавцями<small>Ваш email не публікується</small></div></li>
+                <li><span class="num">03</span><div>Зберігайте цікаві оголошення у закладки<small>І повертайтеся до них будь-коли</small></div></li>
+              </ol>
+
+              <div class="reg-sample">
+                <img src="img/oak-table-chairs.jpg" alt="Обідній стіл із масиву дуба">
+                <div>
+                  <span class="tag">Товари на продаж</span>
+                  <strong class="d-block mt-1">Обідній стіл із масиву дуба</strong>
+                  <span class="price">1300 UAH</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Форма -->
+          <div class="col-lg-7">
+            <div class="form-card reg-card">
+              <h2 class="mb-1">Створіть акаунт</h2>
+              <p class="muted mb-4">Заповніть дані, щоб почати публікувати оголошення.</p>
+
+              <form id="registerForm" novalidate>
+                <div class="reg-section">Про вас</div>
+                <div class="row g-3">
+                  <div class="col-sm-6">
+                    <label class="form-label" for="regName">Ім’я</label>
+                    <input type="text" class="form-control" id="regName" name="name" placeholder="Олена" autocomplete="given-name" required minlength="2">
+                    <div class="invalid-feedback">Вкажіть ім’я (мінімум 2 символи).</div>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="regSurname">Прізвище</label>
+                    <input type="text" class="form-control" id="regSurname" name="surname" placeholder="Коваленко" autocomplete="family-name" required minlength="2">
+                    <div class="invalid-feedback">Вкажіть прізвище.</div>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="regEmail">Email адреса</label>
+                    <input type="email" class="form-control" id="regEmail" name="email" placeholder="you@example.com" autocomplete="email" required>
+                    <div class="invalid-feedback">Вкажіть коректний email.</div>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="regPhone">Телефон</label>
+                    <input type="tel" class="form-control" id="regPhone" name="phone" placeholder="+380 XX XXX XX XX" autocomplete="tel" required pattern="^\+?[0-9\s\-()]{10,18}$">
+                    <div class="invalid-feedback">Вкажіть коректний номер телефону.</div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-text mt-0">Телефон бачать лише ті, кому ви самі його надасте.</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="regCity">Місто</label>
+                    <select class="form-select" id="regCity" name="city" required>
+                      <option value="">Оберіть місто</option>
+                      <option value="kryvyi-rih">Кривий Ріг</option>
+                      <option value="dnipro">Дніпро</option>
+                      <option value="kyiv">Київ</option>
+                      <option value="lviv">Львів</option>
+                      <option value="kharkiv">Харків</option>
+                      <option value="odesa">Одеса</option>
+                    </select>
+                    <div class="invalid-feedback">Оберіть місто.</div>
+                  </div>
+                </div>
+
+                <div class="reg-section">Як ви користуватиметесь дошкою</div>
+                <div class="row g-3">
+                  <div class="col-sm-6">
+                    <input type="radio" class="reg-radio" id="accPrivate" name="account" value="private" checked>
+                    <label class="reg-option" for="accPrivate"><i class="bi bi-person"></i><span>Приватна особа<small>Для власних речей і послуг</small></span></label>
+                  </div>
+                  <div class="col-sm-6">
+                    <input type="radio" class="reg-radio" id="accBusiness" name="account" value="business">
+                    <label class="reg-option" for="accBusiness"><i class="bi bi-building"></i><span>Компанія<small>Для бізнесу та вакансій</small></span></label>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="regCategory">Що плануєте публікувати?</label>
+                    <select class="form-select" id="regCategory" name="category">
+                      <option value="">Оберіть категорію</option>
+                      <option value="goods">Товари на продаж</option>
+                      <option value="services">Місцеві послуги</option>
+                      <option value="jobs">Пошук роботи та вакансії</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="reg-section">Безпека</div>
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label class="form-label" for="regPass">Пароль</label>
+                    <div class="pass-wrap">
+                      <input type="password" class="form-control" id="regPass" name="password" placeholder="Мінімум 8 символів" autocomplete="new-password" required minlength="8">
+                      <button type="button" class="pass-toggle" data-target="regPass" aria-label="Показати пароль"><i class="bi bi-eye"></i></button>
+                    </div>
+                    <div class="strength" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                    <div class="form-text" id="strengthText">Використайте літери, цифри та символи.</div>
+                    <div class="invalid-feedback">Пароль має містити щонайменше 8 символів.</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="regPass2">Повторіть пароль</label>
+                    <div class="pass-wrap">
+                      <input type="password" class="form-control" id="regPass2" name="password2" placeholder="Введіть пароль ще раз" autocomplete="new-password" required minlength="8">
+                      <button type="button" class="pass-toggle" data-target="regPass2" aria-label="Показати пароль"><i class="bi bi-eye"></i></button>
+                    </div>
+                    <div class="invalid-feedback" id="matchErr">Паролі не збігаються.</div>
+                  </div>
+                </div>
+
+                <div class="reg-note mt-4">
+                  <i class="bi bi-lock"></i>
+                  <span>Ваша електронна адреса та номер телефону залишаються конфіденційними. Публічними є лише ім’я та район.</span>
+                </div>
+
+                <div class="form-check mt-3">
+                  <input class="form-check-input" type="checkbox" id="regNews" name="newsletter">
+                  <label class="form-check-label" for="regNews">Отримувати щотижневу добірку актуальних оголошень</label>
+                </div>
+                <div class="form-check mt-2">
+                  <input class="form-check-input" type="checkbox" id="regAgree" name="agree" required>
+                  <label class="form-check-label" for="regAgree">Я погоджуюся з <a href="#">правилами публікації</a> та <a href="#">політикою конфіденційності</a></label>
+                  <div class="invalid-feedback">Потрібно погодитися з правилами.</div>
+                </div>
+
+                <button type="submit" class="btn btn-board w-100 mt-4 py-3">Зареєструватися <i class="bi bi-arrow-up-right"></i></button>
+                <p id="regMsg" class="form-msg mt-3 mb-0" role="status"></p>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-6">
+          <a class="logo logo-light" href="index.html#home">
+            <span class="board-mark light" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            Дошка оголошень
+          </a>
+          <p class="footer-text mt-3">Хороші речі відбуваються поруч. Дошка оголошень для людей, місць та можливостей навколо вас.</p>
+          <div class="socials">
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h4>Меню</h4>
+          <ul class="footer-list">
+            <li><a href="index.html#home">Головна</a></li>
+            <li><a href="catalog.html">Оголошення</a></li>
+            <li><a href="post.html">Подати оголошення</a></li>
+            <li><a href="index.html#faq">Питання</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h4>Категорії</h4>
+          <ul class="footer-list">
+            <li><a href="catalog.html">Товари на продаж</a></li>
+            <li><a href="catalog.html">Місцеві послуги</a></li>
+            <li><a href="catalog.html">Пошук роботи</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Дошка оголошень. Автор: Владислав Крупенко</span>
+        <span class="footer-legal"><a href="#">Конфіденційність</a><a href="#">Умови використання</a><a href="#">Файли cookie</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script src="register.js"></script>
+</body>
+</html>
